@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yumecha PH — Matcha Bar & Dessert Café</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Zen+Kaku+Gothic+New:wght@300;400&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+
+  .menu-item-img-wrap {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  border-radius: 2px;
+  margin-bottom: 20px;
+}
+.menu-item-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.menu-item:hover .menu-item-img-wrap img {
+  transform: scale(1.08);
+}
+
+  .nav-logo-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  transition: color 0.3s;
+}
+nav.scrolled .nav-logo-text {
+  color: var(--ink);
+}
+
+  :root {
+    --matcha: #4a6741; --matcha-light: #7a9e6e; --matcha-pale: #c8d8b8;
+    --matcha-mist: #eef3e8; --cream: #f7f3ec; --cream-warm: #efe8d8;
+    --ink: #1a1a14; --ink-soft: #3a3a2e; --ink-muted: #7a7a68;
+    --gold: #b89b5e; --white: #fefdfb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Zen Kaku Gothic New', sans-serif; background: var(--cream); color: var(--ink); overflow-x: hidden; font-weight: 300; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 20px 48px; display: flex; justify-content: space-between; align-items: center; transition: background 0.4s, backdrop-filter 0.4s; }
+  nav.scrolled { background: rgba(247,243,236,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(74,103,65,0.15); }
+  .nav-logo { display: flex; align-items: center; text-decoration: none; }
+  .nav-logo-img { height: 40px; width: auto; display: block; transition: opacity 0.3s; }
+  .logo-white { opacity: 1; position: absolute; }
+  .logo-dark { opacity: 0; position: relative; }
+  nav.scrolled .logo-white { opacity: 0; pointer-events: none; }
+  nav.scrolled .logo-dark { opacity: 1; }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-size: 14px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  nav.scrolled .nav-links a {
+    color: var(--ink-soft);
+  }
+  .nav-links a:hover { color: var(--matcha); }
+
+.hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    left: calc(50% - 80px);
+    width: 160px;
+    background: linear-gradient(to right, transparent, rgba(20,20,14,0.6), transparent);
+    z-index: 2;
+    pointer-events: none;
+  }
+  .hero-left { background: var(--matcha); display: flex; flex-direction: column; justify-content: flex-end; padding: 80px 64px; position: relative; overflow: hidden; }
+  .hero-left .hero-bg-photo { position: absolute; inset: 0; background-image: url('https://avwwjrhyxyrrgfwewczo.supabase.co/storage/v1/object/public/assets/yumecha-store1.jpg'); background-size: cover; background-position: center; filter: blur(3px) brightness(0.35) saturate(1.2); transform: scale(1.05); z-index: 0; }
+  .hero-left::before { content: ''; position: absolute; top: -80px; right: -80px; width: 320px; height: 320px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.1); z-index: 1; }
+  .hero-left::after { content: ''; position: absolute; top: -20px; right: -20px; width: 200px; height: 200px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.08); z-index: 1; }
+  .hero-jp { font-family: 'Shippori Mincho', serif; font-size: 72px; color: rgba(255,255,255,0.18); line-height: 1; letter-spacing: 0.1em; writing-mode: vertical-rl; position: absolute; top: 80px; right: 60px; z-index: 1; }
+  .hero-eyebrow { font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--matcha-pale); margin-bottom: 20px; position: relative; z-index: 1; }
+  .hero-title { font-family: 'Cormorant Garamond', serif; font-size: 80px; font-weight: 300; line-height: 0.9; color: var(--white); margin-bottom: 32px; letter-spacing: -0.02em; position: relative; z-index: 1; }
+  .hero-title em { font-style: italic; color: var(--matcha-pale); }
+  .hero-sub { font-size: 17px; line-height: 1.8; color: rgba(255,255,255,0.7); max-width: 360px; margin-bottom: 48px; position: relative; z-index: 1; }
+  .hero-cta { display: inline-flex; align-items: center; gap: 12px; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--white); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.4); padding-bottom: 4px; transition: border-color 0.2s, gap 0.2s; position: relative; z-index: 1; }
+  .hero-cta:hover { border-color: white; gap: 18px; }
+  .hero-cta::after { content: '→'; }
+
+.hero-right {
+    background: var(--cream-warm);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 48px;
+  }
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('https://avwwjrhyxyrrgfwewczo.supabase.co/storage/v1/object/public/assets/yumecha-product.jpg');
+    background-size: cover;
+    background-position: center;
+    filter: blur(4px) brightness(0.5) saturate(1.1);
+    transform: scale(1.05);
+    z-index: 0;
+  }
+  
+.hero-visual {
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 3/4;
+    background: rgba(238, 243, 232, 0.25);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 24px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+.hero-visual-inner {
+    width: 80%;
+    height: 80%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .cup-wrap { position: relative; width: 180px; height: 200px; }
+  .cup-body {
+    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 130px; height: 110px; background: rgba(255,255,255,0.15);
+    border-radius: 4px 4px 20px 20px; border: 2px solid rgba(255,255,255,0.6);
+  }
+  .cup-matcha { position: absolute; bottom: 60px; left: 50%; transform: translateX(-50%); width: 106px; height: 40px; background: var(--matcha); opacity: 0.85; border-radius: 0 0 4px 4px; }
+  .cup-foam { position: absolute; bottom: 90px; left: 50%; transform: translateX(-50%); width: 108px; height: 16px; background: #e8f0e0; border-radius: 4px 4px 0 0; }
+  .cup-saucer {
+    position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%);
+    width: 158px; height: 16px; background: rgba(255,255,255,0.15); border-radius: 50%; border: 2px solid rgba(255,255,255,0.6);
+  }
+  .cup-steam { position: absolute; top: 0; left: 50%; transform: translateX(-50%); display: flex; gap: 12px; }
+  .steam-line { width: 2px; height: 40px; background: linear-gradient(to bottom, transparent, var(--matcha-pale)); border-radius: 2px; animation: steam 2.5s ease-in-out infinite; }
+  .steam-line:nth-child(2) { animation-delay: 0.5s; height: 55px; }
+  .steam-line:nth-child(3) { animation-delay: 1s; height: 35px; }
+  @keyframes steam { 0%,100% { opacity:0.3; transform:translateY(0) scaleX(1); } 50% { opacity:0.8; transform:translateY(-8px) scaleX(1.3); } }
+  .matcha-drop { width: 48px; height: 48px; background: var(--matcha); border-radius: 50% 50% 50% 0; transform: rotate(-45deg); position: absolute; top: 32px; right: 32px; opacity: 0.15; }
+  .hero-badge { position: absolute; bottom: 40px; right: 40px; background: var(--matcha); color: var(--white); padding: 16px; border-radius: 50%; width: 90px; height: 90px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .hero-badge-top { font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.8; line-height: 1.4; }
+  .hero-badge-main { font-family: 'Cormorant Garamond', serif; font-size: 12px; font-weight: 500; line-height: 1.3; }
+  .scroll-hint { position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-muted); }
+  .scroll-line { width: 1px; height: 40px; background: var(--ink-muted); animation: scrollPulse 2s ease-in-out infinite; }
+  @keyframes scrollPulse { 0%,100% { transform:scaleY(1); opacity:0.4; } 50% { transform:scaleY(0.5); opacity:1; } }
+
+  .about { display: grid; grid-template-columns: 1fr 1fr; min-height: 80vh; }
+  .about-visual { background: var(--ink); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; min-height: 480px; }
+  .about-jp-bg { position: absolute; font-family: 'Shippori Mincho', serif; font-size: 240px; color: rgba(255,255,255,0.03); user-select: none; pointer-events: none; line-height: 1; }
+  .about-grid-overlay { position: absolute; inset: 0; background-image: linear-gradient(rgba(74,103,65,0.1) 1px,transparent 1px),linear-gradient(90deg,rgba(74,103,65,0.1) 1px,transparent 1px); background-size: 48px 48px; }
+  .about-center-art { position: relative; z-index: 2; text-align: center; }
+  .about-matcha-bowl { width: 160px; height: 80px; background: var(--matcha); border-radius: 0 0 80px 80px; margin: 0 auto 12px; position: relative; overflow: hidden; }
+  .about-matcha-bowl::after { content: ''; position: absolute; top: 8px; left: 8px; right: 8px; height: 40px; background: var(--matcha-light); border-radius: 50%; }
+  .about-label { font-family: 'Shippori Mincho', serif; font-size: 15px; color: var(--matcha-pale); letter-spacing: 0.2em; margin-top: 16px; }
+  .about-content { background: var(--cream); padding: 96px 72px; display: flex; flex-direction: column; justify-content: center; }
+
+  .section-eyebrow { font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--matcha); margin-bottom: 20px; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 300; line-height: 1.1; margin-bottom: 32px; color: var(--ink); }
+  .section-title em { font-style: italic; color: var(--matcha); }
+  .section-body { font-size: 17px; line-height: 2; color: var(--ink-soft); max-width: 480px; margin-bottom: 40px; }
+  .about-stat-row { display: flex; gap: 48px; margin-top: 8px; }
+  .about-stat { border-left: 2px solid var(--matcha-pale); padding-left: 16px; }
+  .about-stat-num { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 300; color: var(--matcha); line-height: 1; }
+  .about-stat-label { font-size: 13px; letter-spacing: 0.1em; color: var(--ink-muted); margin-top: 4px; }
+
+  .menu { background: var(--white); padding: 120px 80px; }
+  .menu-header { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-bottom: 80px; align-items: end; }
+  .menu-note { font-size: 16px; line-height: 1.9; color: var(--ink-muted); }
+  .menu-categories { display: flex; gap: 4px; margin-bottom: 60px; border-bottom: 1px solid var(--cream-warm); }
+  .menu-cat-btn { padding: 12px 24px; font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 13px; letter-spacing: 0.15em; text-transform: uppercase; background: none; border: none; cursor: pointer; color: var(--ink-muted); border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all 0.2s; }
+  .menu-cat-btn.active, .menu-cat-btn:hover { color: var(--matcha); border-bottom-color: var(--matcha); }
+  .menu-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; }
+  .menu-item { background: var(--cream); padding: 40px 36px; position: relative; transition: background 0.3s; }
+  .menu-item:hover { background: var(--matcha-mist); }
+  .menu-item-jp { font-family: 'Shippori Mincho', serif; font-size: 28px; color: rgba(74,103,65,0.15); position: absolute; top: 20px; right: 24px; }
+  .menu-item-tag { display: inline-block; font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--matcha); border: 1px solid var(--matcha-pale); padding: 3px 10px; border-radius: 20px; margin-bottom: 16px; }
+  .menu-item-name { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 400; line-height: 1.2; margin-bottom: 10px; color: var(--ink); }
+  .menu-item-desc { font-size: 15px; line-height: 1.7; color: var(--ink-muted); margin-bottom: 20px; }
+  .menu-item-price { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--matcha); }
+  .menu-item-price span { font-size: 13px; font-family: 'Zen Kaku Gothic New', sans-serif; color: var(--ink-muted); margin-left: 4px; }
+  .menu-cta { text-align: center; margin-top: 64px; padding-top: 64px; border-top: 1px solid var(--cream-warm); }
+  .menu-cta p { font-size: 15px; color: var(--ink-muted); margin-bottom: 20px; }
+  .btn-outline { display: inline-block; padding: 14px 40px; font-size: 13px; letter-spacing: 0.25em; text-transform: uppercase; border: 1px solid var(--matcha); color: var(--matcha); text-decoration: none; transition: all 0.3s; }
+  .btn-outline:hover { background: var(--matcha); color: var(--white); }
+
+  .experience { display: grid; grid-template-columns: 1fr 1fr; background: var(--matcha); min-height: 70vh; }
+  .exp-content { padding: 96px 72px; display: flex; flex-direction: column; justify-content: center; }
+  .exp-content .section-eyebrow { color: var(--matcha-pale); }
+  .exp-content .section-title { color: var(--white); }
+  .exp-content .section-body { color: rgba(255,255,255,0.7); }
+  .exp-list { list-style: none; }
+  .exp-list li { padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.12); display: flex; align-items: flex-start; gap: 20px; }
+  .exp-num { font-family: 'Cormorant Garamond', serif; font-size: 14px; color: var(--matcha-pale); min-width: 24px; padding-top: 2px; }
+  .exp-text strong { display: block; font-size: 16px; font-weight: 400; color: var(--white); margin-bottom: 4px; }
+  .exp-text p { font-size: 15px; line-height: 1.7; color: rgba(255,255,255,0.6); }
+  .exp-visual { background: var(--matcha-light); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .exp-visual-pattern { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(8,1fr); grid-template-rows: repeat(10,1fr); opacity: 0.2; }
+  .exp-pattern-cell { border: 1px solid rgba(255,255,255,0.3); }
+  .exp-visual-content { position: relative; z-index: 2; text-align: center; padding: 40px; }
+  .exp-quote { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-style: italic; font-weight: 300; color: var(--white); line-height: 1.5; margin-bottom: 16px; }
+  .exp-quote-attr { font-size: 13px; letter-spacing: 0.2em; color: var(--matcha-pale); text-transform: uppercase; }
+
+  .visit { background: var(--cream); padding: 120px 80px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 96px; align-items: start; }
+  .visit-details { display: flex; flex-direction: column; }
+  .visit-row { padding: 28px 0; border-bottom: 1px solid var(--cream-warm); display: grid; grid-template-columns: 120px 1fr; gap: 24px; }
+  .visit-label { font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-muted); padding-top: 2px; }
+  .visit-value { font-size: 17px; line-height: 1.7; color: var(--ink-soft); }
+  .visit-value a { color: var(--matcha); text-decoration: none; }
+  .visit-value a:hover { text-decoration: underline; }
+  .visit-map-placeholder { background: var(--matcha-mist); border: 1px solid var(--matcha-pale); aspect-ratio: 4/3; border-radius: 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; margin-bottom: 32px; position: relative; overflow: hidden; }
+  .map-pin { width: 32px; height: 32px; background: var(--matcha); border-radius: 50% 50% 50% 0; transform: rotate(-45deg); position: relative; z-index: 2; }
+  .map-pin::after { content: ''; position: absolute; inset: 6px; background: var(--white); border-radius: 50%; }
+  .map-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(74,103,65,0.15) 1px,transparent 1px),linear-gradient(90deg,rgba(74,103,65,0.15) 1px,transparent 1px); background-size: 32px 32px; }
+  .map-label { position: relative; z-index: 2; font-size: 13px; letter-spacing: 0.1em; color: var(--matcha); background: var(--white); padding: 6px 16px; border-radius: 20px; border: 1px solid var(--matcha-pale); }
+  .map-directions { display: block; text-align: center; font-size: 13px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--matcha); text-decoration: none; border-bottom: 1px solid var(--matcha-pale); padding-bottom: 2px; width: fit-content; margin: 0 auto; transition: border-color 0.2s; }
+  .map-directions:hover { border-color: var(--matcha); }
+  .social-link { display: flex; align-items: center; gap: 14px; padding: 16px 20px; background: var(--white); border: 1px solid var(--cream-warm); text-decoration: none; color: var(--ink-soft); font-size: 15px; transition: all 0.2s; }
+  .social-link:hover { background: var(--matcha-mist); border-color: var(--matcha-pale); color: var(--matcha); }
+  .social-icon { width: 36px; height: 36px; background: var(--matcha-mist); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .social-handle { font-size: 13px; letter-spacing: 0.1em; color: var(--ink-muted); display: block; margin-top: 2px; }
+
+  footer { background: var(--ink); padding: 80px; display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 64px; }
+  .footer-tagline { font-size: 15px; line-height: 1.8; color: rgba(255,255,255,0.4); max-width: 280px; }
+  .footer-jp-accent { font-family: 'Shippori Mincho', serif; font-size: 48px; color: rgba(255,255,255,0.04); margin-top: 24px; }
+  .footer-col-title { font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 20px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-col a { font-size: 15px; color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--matcha-light); }
+  .footer-bottom { background: var(--ink); padding: 20px 80px; border-top: 1px solid rgba(255,255,255,0.06); display: flex; justify-content: space-between; align-items: center; }
+  .footer-bottom-left { font-size: 13px; color: rgba(255,255,255,0.25); letter-spacing: 0.05em; }
+  .footer-bottom-right { font-size: 12px; color: rgba(255,255,255,0.2); letter-spacing: 0.08em; }
+
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+  .announce { background: var(--matcha); text-align: center; padding: 10px 24px; font-size: 13px; letter-spacing: 0.15em; color: var(--matcha-pale); text-transform: uppercase; }
+
+  @media (max-width: 900px) {
+    .hero, .about, .experience { grid-template-columns: 1fr; }
+    .hero-title { font-size: 52px; }
+    .hero-right { min-height: 50vh; }
+    .menu { padding: 80px 24px; }
+    .menu-header { grid-template-columns: 1fr; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .visit { grid-template-columns: 1fr; padding: 80px 24px; }
+    footer { grid-template-columns: 1fr; padding: 48px 24px; }
+    .footer-bottom { padding: 16px 24px; flex-direction: column; gap: 8px; }
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .about-content { padding: 64px 32px; }
+    .exp-content { padding: 64px 32px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="announce">Now open in Cabanatuan City, Nueva Ecija &nbsp;·&nbsp; Nueva Ecija's first matcha slow bar</div>
+
+<nav id="navbar">
+  <a href="#" class="nav-logo" style="position:relative;height:40px;min-width:48px;display:flex;align-items:center;gap:12px;">
+    <img src="https://avwwjrhyxyrrgfwewczo.supabase.co/storage/v1/object/public/assets/white-logo.png" alt="Yumecha PH" class="nav-logo-img logo-white">
+    <img src="https://avwwjrhyxyrrgfwewczo.supabase.co/storage/v1/object/public/assets/matcha-logo.png" alt="Yumecha PH" class="nav-logo-img logo-dark">
+    <span class="nav-logo-text">Yumecha PH</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-bg-photo"></div>
+    <div class="hero-jp">抹茶</div>
+    <p class="hero-eyebrow">Cabanatuan City, Nueva Ecija</p>
+    <h1 class="hero-title">Matcha.<br><em>Slowly.</em><br>Perfectly.</h1>
+    <p class="hero-sub">Nueva Ecija's first matcha slow bar — where every bowl is a moment of intentional calm, brewed with ceremony and care.</p>
+    <a href="#menu" class="hero-cta">Explore our menu</a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual" style="position:relative;z-index:1;">
+      <div class="matcha-drop"></div>
+      <div class="hero-visual-inner">
+        <div class="cup-wrap">
+          <div class="cup-steam">
+            <div class="steam-line"></div>
+            <div class="steam-line"></div>
+            <div class="steam-line"></div>
+          </div>
+          <div class="cup-body">
+            <div class="cup-foam"></div>
+            <div class="cup-matcha"></div>
+          </div>
+          <div class="cup-saucer"></div>
+        </div>
+        <div style="margin-top:36px;text-align:center;">
+          <div style="font-family:'Shippori Mincho',serif;font-size:14px;letter-spacing:0.25em;color:#fff;margin-bottom:8px;">抹茶の時間</div>
+          <div style="font-size:13px;letter-spacing:0.15em;color:rgba(255,255,255,0.8);text-transform:uppercase;">Time for matcha</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-badge" style="z-index:1;">
+      <span class="hero-badge-top">No. 1 in<br>Nueva Ecija</span>
+      <span class="hero-badge-main">Matcha<br>Slow Bar</span>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-visual">
+    <div class="about-jp-bg">茶</div>
+    <div class="about-grid-overlay"></div>
+    <div class="about-center-art">
+      <div class="about-matcha-bowl"></div>
+      <div class="about-label">抹茶バー — Matcha Bar</div>
+    </div>
+  </div>
+  <div class="about-content">
+    <p class="section-eyebrow fade-in">Our story</p>
+    <h2 class="section-title fade-in">A <em>new ritual</em><br>for Nueva Ecija</h2>
+    <p class="section-body fade-in">Yumecha PH was born from a love of Japanese café culture — the quiet ceremony of a perfectly whisked matcha, the unhurried pace of a slow bar, the deliberate pleasure of dessert done well.<br><br>Tucked inside J&D Building on St. Joseph Avenue in Cabanatuan City, we bring the art of matcha to Nueva Ecija for the very first time.</p>
+    <div class="about-stat-row fade-in">
+      <div class="about-stat">
+        <div class="about-stat-num">#1</div>
+        <div class="about-stat-label">Matcha Slow Bar<br>in Nueva Ecija</div>
+      </div>
+      <div class="about-stat">
+        <div class="about-stat-num">9h</div>
+        <div class="about-stat-label">Daily service<br>Tue – Sun</div>
+      </div>
+      <div class="about-stat">
+        <div class="about-stat-num">JP</div>
+        <div class="about-stat-label">Japanese café<br>aesthetic</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="menu-header">
+    <div>
+      <p class="section-eyebrow fade-in">Our offerings</p>
+      <h2 class="section-title fade-in">The <em>menu</em></h2>
+    </div>
+    <p class="menu-note fade-in">Every drink and dessert is crafted with care, using quality matcha and seasonal ingredients. Our slow bar means we never rush a cup.</p>
+  </div>
+  <div class="menu-categories">
+    <button class="menu-cat-btn active" onclick="filterMenu('all',this)">All</button>
+    <button class="menu-cat-btn" onclick="filterMenu('matcha',this)">Matcha</button>
+    <button class="menu-cat-btn" onclick="filterMenu('latte',this)">Lattes</button>
+    <button class="menu-cat-btn" onclick="filterMenu('dessert',this)">Desserts</button>
+    <button class="menu-cat-btn" onclick="filterMenu('series',this)">Signature</button>
+  </div>
+  <div class="menu-grid" id="menuGrid">
+
+    <div class="menu-item" data-cat="matcha">
+      <div class="menu-item-img-wrap">
+        <img src="https://images.unsplash.com/photo-1536256263959-770b48d82b0a?w=600&q=80" alt="Ceremonial Matcha">
+      </div>
+      <div class="menu-item-jp">抹茶</div>
+      <span class="menu-item-tag">Matcha</span>
+      <h3 class="menu-item-name">Ceremonial<br>Matcha</h3>
+      <p class="menu-item-desc">Stone-ground ceremonial grade matcha whisked to a smooth, umami-forward foam. Served with warm water.</p>
+      <div class="menu-item-price">₱ 180 <span>/ bowl</span></div>
+    </div>
+
+    <div class="menu-item" data-cat="latte">
+      <div class="menu-item-img-wrap">
+        <img src="https://images.unsplash.com/photo-1515823662972-da6a2e4d3002?w=600&q=80" alt="Classic Matcha Latte">
+      </div>
+      <div class="menu-item-jp">ラテ</div>
+      <span class="menu-item-tag">Latte</span>
+      <h3 class="menu-item-name">Classic<br>Matcha Latte</h3>
+      <p class="menu-item-desc">Creamy oat milk steamed to velvety perfection, paired with our signature matcha blend. Hot or iced.</p>
+      <div class="menu-item-price">₱ 160 <span>/ cup</span></div>
+    </div>
+
+    <div class="menu-item" data-cat="series">
+      <div class="menu-item-img-wrap">
+        <img src="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=600&q=80" alt="Hojicha Toffee Latte">
+      </div>
+      <div class="menu-item-jp">特製</div>
+      <span class="menu-item-tag">Signature</span>
+      <h3 class="menu-item-name">Hojicha<br>Toffee Latte</h3>
+      <p class="menu-item-desc">Roasted hojicha blended with house-made toffee syrup and milk. A warm, caramel-kissed indulgence.</p>
+      <div class="menu-item-price">₱ 175 <span>/ cup</span></div>
+    </div>
+
+    <div class="menu-item" data-cat="dessert">
+      <div class="menu-item-img-wrap">
+        <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&q=80" alt="Matcha Mochi Parfait">
+      </div>
+      <div class="menu-item-jp">和菓子</div>
+      <span class="menu-item-tag">Dessert</span>
+      <h3 class="menu-item-name">Matcha<br>Mochi Parfait</h3>
+      <p class="menu-item-desc">Layered matcha cream, fresh mochi, red bean, and house granola. A Japanese-inspired dessert bowl.</p>
+      <div class="menu-item-price">₱ 220 <span>/ bowl</span></div>
+    </div>
+
+    <div class="menu-item" data-cat="series">
+      <div class="menu-item-img-wrap">
+        <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=80" alt="Yumecha Blend">
+      </div>
+      <div class="menu-item-jp">夢茶</div>
+      <span class="menu-item-tag">Signature</span>
+      <h3 class="menu-item-name">Yumecha<br>Blend</h3>
+      <p class="menu-item-desc">Our namesake drink — house matcha, yuzu, condensed milk, and a float of fresh cream. Dreamy and bright.</p>
+      <div class="menu-item-price">₱ 195 <span>/ cup</span></div>
+    </div>
+
+    <div class="menu-item" data-cat="dessert">
+      <div class="menu-item-img-wrap">
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600&q=80" alt="Shiratama Float">
+      </div>
+      <div class="menu-item-jp">パフェ</div>
+      <span class="menu-item-tag">Dessert</span>
+      <h3 class="menu-item-name">Shiratama<br>Float</h3>
+      <p class="menu-item-desc">Soft shiratama dumplings, matcha ice cream, and sparkling matcha soda. A refreshing sweet treat.</p>
+      <div class="menu-item-price">₱ 210 <span>/ glass</span></div>
+    </div>
+
+  </div>
+
+  <div class="menu-cta fade-in">
+    <p>Full menu available in-store. Menu items and prices may change seasonally.</p>
+    <a href="#visit" class="btn-outline">Visit us in Cabanatuan</a>
+  </div>
+</section>
+
+<section class="experience" id="experience">
+  <div class="exp-content">
+    <p class="section-eyebrow">The slow bar way</p>
+    <h2 class="section-title">More than<br>a coffee shop</h2>
+    <p class="section-body">We believe the best things in life take time. Our slow bar format means you watch, wait, and receive a drink made just for you.</p>
+    <ul class="exp-list">
+      <li><span class="exp-num">01</span><div class="exp-text"><strong>Order at the counter</strong><p>Browse the menu, ask our team anything. We're here to guide your matcha journey.</p></div></li>
+      <li><span class="exp-num">02</span><div class="exp-text"><strong>Watch it made</strong><p>Every drink is crafted in front of you, open-counter style. No hidden machines.</p></div></li>
+      <li><span class="exp-num">03</span><div class="exp-text"><strong>Stay a while</strong><p>Find a seat, slow down. Our café is designed for lingering, not rushing.</p></div></li>
+      <li><span class="exp-num">04</span><div class="exp-text"><strong>Come back often</strong><p>Seasonal specials, new creations, and the same warm welcome every visit.</p></div></li>
+    </ul>
+  </div>
+  <div class="exp-visual">
+    <div class="exp-visual-pattern">
+      <script>document.currentScript.insertAdjacentHTML('afterend',Array(80).fill('<div class="exp-pattern-cell"></div>').join(''));</script>
+    </div>
+    <div class="exp-visual-content">
+      <div class="exp-quote">"The first sip of matcha is a moment of pure stillness."</div>
+      <div class="exp-quote-attr">— The Yumecha Philosophy</div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="visit-info">
+    <p class="section-eyebrow fade-in">Find us</p>
+    <h2 class="section-title fade-in">Come <em>visit</em></h2>
+    <div class="visit-details">
+      <div class="visit-row">
+        <span class="visit-label">Address</span>
+        <span class="visit-value">J&D Bldg, St Joseph Ave, Kapitan Pepe Subdivision, Cabanatuan City, Nueva Ecija 3100</span>
+      </div>
+      <div class="visit-row">
+        <span class="visit-label">Hours</span>
+        <span class="visit-value">Tuesday – Sunday<br>1:00 PM – 10:00 PM<br><em style="font-size:14px;color:var(--ink-muted);">Closed Mondays</em></span>
+      </div>
+      <div class="visit-row">
+        <span class="visit-label">Follow us</span>
+        <span class="visit-value">
+          <a href="https://www.instagram.com/yumecha.ph" target="_blank">@yumecha.ph</a> on Instagram<br>
+          <a href="https://www.facebook.com/profile.php?id=61584747249609" target="_blank">Yumecha</a> on Facebook
+        </span>
+      </div>
+    </div>
+  </div>
+  <div class="visit-social fade-in">
+    <div class="visit-map-placeholder" style="padding:0;overflow:hidden;">
+  <iframe
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3848.5!2d120.9516021!3d15.4786653!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x339729eac986c207:0xebb7d5420ca8afad!2sYUMECHA+PH!5e0!3m2!1sen!2sph!4v1"
+    width="100%" height="100%" style="border:0;display:block;width:100%;height:100%;"
+    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+</div>
+<a href="https://maps.app.goo.gl/WG47LtSNY8omb7w2A" target="_blank" class="map-directions">Get directions →</a>
+    <div style="height:24px;"></div>
+    <a href="https://www.instagram.com/yumecha.ph" target="_blank" class="social-link">
+      <div class="social-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--matcha)" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="var(--matcha)"/></svg></div>
+      <div>Instagram<span class="social-handle">@yumecha.ph</span></div>
+    </a>
+    <a href="https://www.facebook.com/profile.php?id=61584747249609" target="_blank" class="social-link">
+      <div class="social-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--matcha)" stroke-width="1.5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></div>
+      <div>Facebook<span class="social-handle">Yumecha</span></div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">
+    <img src="https://avwwjrhyxyrrgfwewczo.supabase.co/storage/v1/object/public/assets/white-logo.png" alt="Yumecha PH" style="height:52px;width:auto;display:block;margin-bottom:16px;opacity:0.9;">
+    <p class="footer-tagline">Nueva Ecija's first matcha slow bar. Inspired by Japanese café culture. Built for those who believe the best things take time.</p>
+    <div class="footer-jp-accent">夢茶</div>
+  </div>
+  <div class="footer-col">
+    <div class="footer-col-title">Navigate</div>
+    <ul>
+      <li><a href="#about">Our Story</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#visit">Visit Us</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <div class="footer-col-title">Connect</div>
+    <ul>
+      <li><a href="https://www.instagram.com/yumecha.ph" target="_blank">Instagram</a></li>
+      <li><a href="https://www.facebook.com/profile.php?id=61584747249609" target="_blank">Facebook</a></li>
+      <li><a href="https://www.google.com/maps?q=YUMECHA+PH" target="_blank">Get Directions</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span class="footer-bottom-left">© 2025 Yumecha PH · Cabanatuan City, Nueva Ecija</span>
+  <span class="footer-bottom-right">Matcha Bar & Dessert Café</span>
+</div>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 40); });
+  const obs = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+  function filterMenu(cat, btn) {
+    document.querySelectorAll('.menu-cat-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.menu-item').forEach(item => { item.style.display = (cat === 'all' || item.dataset.cat === cat) ? '' : 'none'; });
+  }
+</script>
+</body>
+</html>
